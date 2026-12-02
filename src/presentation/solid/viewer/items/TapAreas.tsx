@@ -1,11 +1,11 @@
 import { Show } from "solid-js";
 import type { JSX } from "solid-js/jsx-runtime";
-import { handleBottomEdgeClick } from "../../../../application/viewer/handleBottomEdgeClick";
 import { handleBottomEdgeSubClick } from "../../../../application/viewer/handleBottomEdgeSubClick";
 import { handleLeftEdgeClick } from "../../../../application/viewer/handleLeftEdgeClick";
 import { handleLeftEdgeSubClick } from "../../../../application/viewer/handleLeftEdgeSubClick";
 import { handleRightEdgeClick } from "../../../../application/viewer/handleRightEdgeClick";
 import { handleRightEdgeSubClick } from "../../../../application/viewer/handleRightEdgeSubClick";
+import { handleTopOrBottomEdgeClick } from "../../../../application/viewer/handleTopOrBottomEdgeClick";
 import { scrollByXPx } from "../../../../application/viewer/scrollByXPx";
 import { scrollByYPx } from "../../../../application/viewer/scrollByYPx";
 import {
@@ -30,11 +30,20 @@ export const TapAreas = (): JSX.Element => {
     <>
       <Show when={userSettings.tapAreaSize.height !== SizeEnum.none}>
         <TapArea
+          className="inset-x-0 top-0"
+          style={{
+            height: getSizeLength(userSettings.tapAreaSize.height),
+          }}
+          onClick={runHandleTopOrBottomEdgeClick}
+          onSubClick={runHandleBottomEdgeSubClick}
+          onScroll={(deltaX) => runHandleHorizontalScroll(deltaX)}
+        />
+        <TapArea
           className="inset-x-0 bottom-0"
           style={{
             height: getSizeLength(userSettings.tapAreaSize.height),
           }}
-          onClick={runHandleBottomEdgeClick}
+          onClick={runHandleTopOrBottomEdgeClick}
           onSubClick={runHandleBottomEdgeSubClick}
           onScroll={(deltaX) => runHandleHorizontalScroll(deltaX)}
         />
@@ -163,7 +172,7 @@ const runHandleRightEdgeSubClick = (): void => {
   );
 };
 
-const runHandleBottomEdgeClick = (): void => {
+const runHandleTopOrBottomEdgeClick = (): void => {
   const [fileNavigator, setFileNavigator] = fileNavigatorSignal;
   const [isUserScrolled, setIsUserScrolled] = isUserScrolledSignal;
   const [, setNotification] = notificationSignal;
@@ -171,7 +180,7 @@ const runHandleBottomEdgeClick = (): void => {
   const [userSettings] = userSettingsStore;
   const [viewerManager] = viewerManagerSignal;
 
-  handleBottomEdgeClick(
+  handleTopOrBottomEdgeClick(
     () => fileNavigator(),
     (v) => setFileNavigator(v),
     () => isUserScrolled(),

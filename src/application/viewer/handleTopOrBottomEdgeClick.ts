@@ -9,8 +9,8 @@ import type { ViewerManager } from "../../domain/models/viewer/viewerManager";
 import type { IsUserScrolledGetter, IsUserScrolledSetter } from "../appState/isUserScrolled";
 import { goToNextPosition } from "./goToNextPosition";
 
-/** ビューアの下端をクリック */
-export const handleBottomEdgeClick = (
+/** ビューアの上下端をクリック */
+export const handleTopOrBottomEdgeClick = (
   fileNavigatorGetter: FileNavigatorGetter,
   fileNavigatorSetter: FileNavigatorSetter,
   isUserScrolledGetter: IsUserScrolledGetter,
