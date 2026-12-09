@@ -1,6 +1,7 @@
+import solid from "@solidjs/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
+import solidPreset from "eslint-plugin-solid/configs/v2-strict";
 import { VitePWA } from "vite-plugin-pwa";
-import solid from "vite-plugin-solid";
 import { defineConfig, lazyPlugins } from "vite-plus";
 
 const tsEslintRecommended = {
@@ -33,7 +34,7 @@ const tsEslintRecommended = {
 export default defineConfig({
   fmt: {
     sortTailwindcss: true,
-    ignorePatterns: ["dev-dist/**", "docs/**", "public"],
+    ignorePatterns: ["dev-dist/**", "docs/**", "public", "*.yaml"],
   },
   lint: {
     plugins: ["typescript", "oxc"],
@@ -43,9 +44,11 @@ export default defineConfig({
       "typescript/explicit-function-return-type": "error",
       "typescript/strict-boolean-expressions": "error",
       complexity: ["error", { max: 7 }],
+      ...solidPreset.rules,
     },
     options: { typeAware: true, typeCheck: true },
-    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
+    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }, "eslint-plugin-solid"],
+    settings: solidPreset.settings,
     ignorePatterns: ["dev-dist/**", "docs/**"],
     overrides: [
       {

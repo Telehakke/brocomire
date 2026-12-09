@@ -1,47 +1,42 @@
-import type {
-  FileNavigatorGetter,
-  FileNavigatorSetter,
-} from "../../domain/models/file/fileNavigator";
+import type { FileNavigator, FileNavigatorSetter } from "../../domain/models/file/fileNavigator";
 import type { NotificationSetter } from "../../domain/models/notification/notification";
 import type { ScrollPercentage2D } from "../../domain/models/scroll/scrollPercentage2D";
-import type { UserSettingsGetter } from "../../domain/models/userSettings/userSettings";
+import type { UserSettings } from "../../domain/models/userSettings/userSettings";
 import {
   createZoomPercentage,
   ZOOM_PERCENTAGE_MIN,
   type ZoomPercentageSetter,
 } from "../../domain/models/zoom/zoomPercentage";
-import { createIsOpenSideMenu, type IsOpenSideMenuSetter } from "../appState/isOpenSideMenu";
+import {
+  componentVisibilityDefault,
+  type ComponentVisibilitySetter,
+} from "../appState/componentVisibility";
 import { moveToIndexPage } from "../viewer/moveToIndexPage";
 
 /** サムネイルをクリックすると実行される処理 */
 export const handleThumbnailClick = (
-  fileNavigatorGetter: FileNavigatorGetter,
+  componentVisibilitySetter: ComponentVisibilitySetter,
+  fileNavigator: FileNavigator,
   fileNavigatorSetter: FileNavigatorSetter,
   index: number,
-  isOpenSideMenuSetter: IsOpenSideMenuSetter,
   notificationSetter: NotificationSetter,
   scrollPercentage2D: ScrollPercentage2D,
-  userSettingsGetter: UserSettingsGetter,
+  userSettings: UserSettings,
   zoomPercentageSetter: ZoomPercentageSetter,
 ): void => {
   moveToIndexPage(
     index,
-    fileNavigatorGetter,
+    fileNavigator,
     fileNavigatorSetter,
     notificationSetter,
     scrollPercentage2D,
-    userSettingsGetter,
+    userSettings,
   );
-  closeSideMenu(isOpenSideMenuSetter);
-  resetZoom(zoomPercentageSetter);
-};
-
-/* -------------------------------------------------------------------------- */
-
-const closeSideMenu = (isOpenSideMenuSetter: IsOpenSideMenuSetter): void => {
-  isOpenSideMenuSetter(createIsOpenSideMenu(false));
-};
-
-const resetZoom = (zoomPercentageSetter: ZoomPercentageSetter): void => {
+  componentVisibilitySetter({
+    ...componentVisibilityDefault,
+    menu: "fade-out",
+    onPageNavigation: true,
+    onViewer: true,
+  });
   zoomPercentageSetter(createZoomPercentage(ZOOM_PERCENTAGE_MIN));
 };

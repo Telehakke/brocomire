@@ -1,61 +1,45 @@
-import type { IsOpenSideMenuGetter } from "../../application/appState/isOpenSideMenu";
-import type {
-  IsUserScrolledGetter,
-  IsUserScrolledSetter,
-} from "../../application/appState/isUserScrolled";
+import type { ComponentVisibility } from "../../application/appState/componentVisibility";
 import { goToLeftPosition } from "../../application/viewer/goToLeftPosition";
 import { goToRightPosition } from "../../application/viewer/goToRightPosition";
 import { zoomIn } from "../../application/viewer/zoomIn";
 import { zoomOut } from "../../application/viewer/zoomOut";
-import type {
-  FileNavigatorGetter,
-  FileNavigatorSetter,
-} from "../../domain/models/file/fileNavigator";
+import type { FileNavigator, FileNavigatorSetter } from "../../domain/models/file/fileNavigator";
 import type { NotificationSetter } from "../../domain/models/notification/notification";
 import type { ScrollPercentage2D } from "../../domain/models/scroll/scrollPercentage2D";
-import type { UserSettingsGetter } from "../../domain/models/userSettings/userSettings";
+import type { UserSettings } from "../../domain/models/userSettings/userSettings";
 import type { ViewerManager } from "../../domain/models/viewer/viewerManager";
-import type {
-  ZoomPercentageGetter,
-  ZoomPercentageSetter,
-} from "../../domain/models/zoom/zoomPercentage";
+import type { ZoomPercentage, ZoomPercentageSetter } from "../../domain/models/zoom/zoomPercentage";
 
 export class KeydownMonitor {
-  private readonly fileNavigatorGetter: FileNavigatorGetter;
+  private readonly componentVisibility: () => ComponentVisibility;
+  private readonly fileNavigator: () => FileNavigator;
   private readonly fileNavigatorSetter: FileNavigatorSetter;
-  private readonly isUserScrolledGetter: IsUserScrolledGetter;
-  private readonly isUserScrolledSetter: IsUserScrolledSetter;
-  private readonly isOpenSideMenuGetter: IsOpenSideMenuGetter;
   private readonly notificationSetter: NotificationSetter;
-  private readonly scrollPercentage2D: ScrollPercentage2D;
-  private readonly userSettingsGetter: UserSettingsGetter;
-  private readonly viewerManager: ViewerManager;
-  private readonly zoomPercentageGetter: ZoomPercentageGetter;
+  private readonly scrollPercentage2D: () => ScrollPercentage2D;
+  private readonly userSettings: () => UserSettings;
+  private readonly viewerManager: () => ViewerManager;
+  private readonly zoomPercentage: () => ZoomPercentage;
   private readonly zoomPercentageSetter: ZoomPercentageSetter;
 
   constructor(
-    fileNavigatorGetter: FileNavigatorGetter,
+    componentVisibility: () => ComponentVisibility,
+    fileNavigator: () => FileNavigator,
     fileNavigatorSetter: FileNavigatorSetter,
-    isUserScrolledGetter: IsUserScrolledGetter,
-    isUserScrolledSetter: IsUserScrolledSetter,
-    isOpenSideMenuGetter: IsOpenSideMenuGetter,
     notificationSetter: NotificationSetter,
-    scrollPercentage2D: ScrollPercentage2D,
-    userSettingsGetter: UserSettingsGetter,
-    viewerManager: ViewerManager,
-    zoomPercentageGetter: ZoomPercentageGetter,
+    scrollPercentage2D: () => ScrollPercentage2D,
+    userSettings: () => UserSettings,
+    viewerManager: () => ViewerManager,
+    zoomPercentage: () => ZoomPercentage,
     zoomPercentageSetter: ZoomPercentageSetter,
   ) {
-    this.fileNavigatorGetter = fileNavigatorGetter;
+    this.componentVisibility = componentVisibility;
+    this.fileNavigator = fileNavigator;
     this.fileNavigatorSetter = fileNavigatorSetter;
-    this.isUserScrolledGetter = isUserScrolledGetter;
-    this.isUserScrolledSetter = isUserScrolledSetter;
-    this.isOpenSideMenuGetter = isOpenSideMenuGetter;
     this.notificationSetter = notificationSetter;
     this.scrollPercentage2D = scrollPercentage2D;
-    this.userSettingsGetter = userSettingsGetter;
+    this.userSettings = userSettings;
     this.viewerManager = viewerManager;
-    this.zoomPercentageGetter = zoomPercentageGetter;
+    this.zoomPercentage = zoomPercentage;
     this.zoomPercentageSetter = zoomPercentageSetter;
   }
 
@@ -70,51 +54,45 @@ export class KeydownMonitor {
   }
 
   private handleKeyDown = (ev: KeyboardEvent): void => {
-    if (this.isOpenSideMenuGetter()) return;
+    const { onSideMenu, onPageNavigation } = this.componentVisibility();
+    if (onSideMenu || onPageNavigation) return;
+
     this._handleKeyDown(
       ev,
       () =>
         goToLeftPosition(
-          this.fileNavigatorGetter,
+          this.fileNavigator(),
           this.fileNavigatorSetter,
-          this.isUserScrolledGetter,
-          this.isUserScrolledSetter,
           this.notificationSetter,
-          this.scrollPercentage2D,
-          this.userSettingsGetter,
-          this.viewerManager,
+          this.scrollPercentage2D(),
+          this.userSettings(),
+          this.viewerManager(),
         ),
       () =>
         goToRightPosition(
-          this.fileNavigatorGetter,
+          this.fileNavigator(),
           this.fileNavigatorSetter,
-          this.isUserScrolledGetter,
-          this.isUserScrolledSetter,
           this.notificationSetter,
-          this.scrollPercentage2D,
-          this.userSettingsGetter,
-          this.viewerManager,
+          this.scrollPercentage2D(),
+          this.userSettings(),
+          this.viewerManager(),
         ),
       () =>
         zoomIn(
-          this.isUserScrolledGetter,
-          this.isUserScrolledSetter,
           this.notificationSetter,
-          this.scrollPercentage2D,
-          this.userSettingsGetter,
-          this.viewerManager,
-          this.zoomPercentageGetter,
+          this.scrollPercentage2D(),
+          this.userSettings(),
+          this.viewerManager(),
+          this.zoomPercentage(),
           this.zoomPercentageSetter,
         ),
       () =>
         zoomOut(
-          this.isUserScrolledGetter,
-          this.isUserScrolledSetter,
           this.notificationSetter,
-          this.scrollPercentage2D,
-          this.userSettingsGetter,
-          this.viewerManager,
-          this.zoomPercentageGetter,
+          this.scrollPercentage2D(),
+          this.userSettings(),
+          this.viewerManager(),
+          this.zoomPercentage(),
           this.zoomPercentageSetter,
         ),
     );

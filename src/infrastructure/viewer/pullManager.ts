@@ -1,4 +1,4 @@
-import { createChevronMark, type ChevronMark } from "../../application/appState/chevronMark";
+import type { ChevronMark } from "../../application/appState/componentVisibility";
 
 export class PullManager {
   private readonly DISTANCE = 100;
@@ -20,9 +20,9 @@ export class PullManager {
 
   /** 表示するアイコンの種類 */
   getChevronMark(): ChevronMark {
-    if (this.canLeftPull()) return createChevronMark("left");
-    if (this.canRightPull()) return createChevronMark("right");
-    return createChevronMark("none");
+    if (this.canLeftPull()) return "left";
+    if (this.canRightPull()) return "right";
+    return "none";
   }
 
   /** 左端の限界を超えて引っ張るとactionを実行 */

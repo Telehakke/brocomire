@@ -2,7 +2,6 @@ declare const ZoomPercentageBrand: unique symbol;
 
 export type ZoomPercentage = number & { [ZoomPercentageBrand]: unknown };
 
-export type ZoomPercentageGetter = () => ZoomPercentage;
 export type ZoomPercentageSetter = (value: ZoomPercentage) => void;
 
 /* -------------------------------------------------------------------------- */

@@ -1,4 +1,4 @@
-import { isBoolean } from "../../utils/isBoolean";
+import { isBoolean } from "../../../../shared/isBoolean";
 
 declare const ShouldShowSharpeningFilterButtonBrand: unique symbol;
 

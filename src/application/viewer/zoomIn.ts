@@ -3,53 +3,29 @@ import {
   type NotificationSetter,
 } from "../../domain/models/notification/notification";
 import type { ScrollPercentage2D } from "../../domain/models/scroll/scrollPercentage2D";
-import type { UserSettingsGetter } from "../../domain/models/userSettings/userSettings";
+import type { UserSettings } from "../../domain/models/userSettings/userSettings";
 import type { ViewerManager } from "../../domain/models/viewer/viewerManager";
 import {
   addZoomPercentage,
   ZOOM_PERCENTAGE_MAX,
-  type ZoomPercentageGetter,
+  type ZoomPercentage,
   type ZoomPercentageSetter,
 } from "../../domain/models/zoom/zoomPercentage";
-import type { IsUserScrolledGetter, IsUserScrolledSetter } from "../appState/isUserScrolled";
 import { updateScrollPercentage2D } from "./updateScrollPercentage2D";
 
 /** 拡大 */
 export const zoomIn = (
-  isUserScrolledGetter: IsUserScrolledGetter,
-  isUserScrolledSetter: IsUserScrolledSetter,
   notificationSetter: NotificationSetter,
   scrollPercentage2D: ScrollPercentage2D,
-  userSettingsGetter: UserSettingsGetter,
+  userSettings: UserSettings,
   viewerManager: ViewerManager,
-  zoomPercentageGetter: ZoomPercentageGetter,
+  zoomPercentage: ZoomPercentage,
   zoomPercentageSetter: ZoomPercentageSetter,
 ): void => {
-  if (zoomPercentageGetter() === ZOOM_PERCENTAGE_MAX) return;
+  if (zoomPercentage === ZOOM_PERCENTAGE_MAX) return;
 
-  updateScrollPercentage2D(
-    isUserScrolledGetter,
-    isUserScrolledSetter,
-    scrollPercentage2D,
-    viewerManager,
-  );
-  _zoomIn(userSettingsGetter, zoomPercentageGetter, zoomPercentageSetter, notificationSetter);
-};
-
-/* -------------------------------------------------------------------------- */
-
-const _zoomIn = (
-  userSettingsGetter: UserSettingsGetter,
-  zoomPercentageGetter: ZoomPercentageGetter,
-  zoomPercentageSetter: ZoomPercentageSetter,
-  notificationSetter: NotificationSetter,
-): void => {
-  const { zoomStep } = userSettingsGetter();
-  const zoomPercentage = addZoomPercentage(zoomPercentageGetter(), zoomStep);
-  zoomPercentageSetter(zoomPercentage);
-  showMessage(notificationSetter, `${zoomPercentage}%`);
-};
-
-const showMessage = (notificationSetter: NotificationSetter, message: string): void => {
-  notificationSetter(showNotificationMessage(message));
+  updateScrollPercentage2D(scrollPercentage2D, viewerManager);
+  const newZoomPercentage = addZoomPercentage(zoomPercentage, userSettings.zoomStep);
+  zoomPercentageSetter(newZoomPercentage);
+  notificationSetter(showNotificationMessage(`${newZoomPercentage}%`));
 };

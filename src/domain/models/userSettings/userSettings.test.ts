@@ -1,5 +1,5 @@
 import { describe, expect, it, test } from "vite-plus/test";
-import { InMemoryUserSettingsRepository } from "../../../infrastructure/userSettings/inMemoryUserSettingsRepository";
+import { InMemoryRepository } from "../../../infrastructure/userSettings/inMemoryRepository";
 import { createHistory } from "./history/history";
 import { createHistoryList } from "./history/historyList";
 import {
@@ -19,8 +19,9 @@ import {
   setShouldAdvance,
   setShouldPreload,
   setShouldShowBookmarkButton,
+  setShouldShowClock,
   setShouldShowFullscreenButton,
-  setShouldShowInvertButton,
+  setShouldShowInvertColorButton,
   setShouldShowInvertLightnessButton,
   setShouldShowProgressBar,
   setShouldShowSharpeningFilterButton,
@@ -57,14 +58,15 @@ import {
   createShouldShowBookmarkButton,
   SHOULD_SHOW_BOOKMARK_BUTTON_DEFAULT,
 } from "./valueObjects/shouldShowBookmarkButton";
+import { createShouldShowClock, SHOULD_SHOW_CLOCK_DEFAULT } from "./valueObjects/shouldShowClock";
 import {
   createShouldShowFullscreenButton,
   SHOULD_SHOW_FULLSCREEN_BUTTON_DEFAULT,
 } from "./valueObjects/shouldShowFullscreenButton";
 import {
-  createShouldShowInvertButton,
-  SHOULD_SHOW_INVERT_BUTTON_DEFAULT,
-} from "./valueObjects/shouldShowInvertButton";
+  createShouldShowInvertColorButton,
+  SHOULD_SHOW_INVERT_COLOR_BUTTON_DEFAULT,
+} from "./valueObjects/shouldShowInvertColorButton";
 import {
   createShouldShowInvertLightnessButton,
   SHOULD_SHOW_INVERT_LIGHTNESS_BUTTON_DEFAULT,
@@ -96,8 +98,9 @@ const userSettingsDefault: UserSettings = {
   shouldAdvance: createShouldAdvance(),
   shouldPreload: createShouldPreload(),
   shouldShowBookmarkButton: createShouldShowBookmarkButton(),
+  shouldShowClock: createShouldShowClock(),
   shouldShowFullscreenButton: createShouldShowFullscreenButton(),
-  shouldShowInvertButton: createShouldShowInvertButton(),
+  shouldShowInvertColorButton: createShouldShowInvertColorButton(),
   shouldShowInvertLightnessButton: createShouldShowInvertLightnessButton(),
   shouldShowProgressBar: createShouldShowProgressBar(),
   shouldShowSharpeningFilterButton: createShouldShowSharpeningFilterButton(),
@@ -268,6 +271,16 @@ describe("createUserSettings", () => {
     expect(
       createUserSettings({
         ...userSettingsDefault,
+        shouldShowClockButton: createShouldShowClock(!SHOULD_SHOW_CLOCK_DEFAULT),
+      }),
+    ).toEqual({
+      ...userSettingsDefault,
+      shouldShowClockButton: createShouldShowClock(!SHOULD_SHOW_CLOCK_DEFAULT),
+    });
+
+    expect(
+      createUserSettings({
+        ...userSettingsDefault,
         shouldShowFullscreenButton: createShouldShowFullscreenButton(
           !SHOULD_SHOW_FULLSCREEN_BUTTON_DEFAULT,
         ),
@@ -282,11 +295,15 @@ describe("createUserSettings", () => {
     expect(
       createUserSettings({
         ...userSettingsDefault,
-        shouldShowInvertButton: createShouldShowInvertButton(!SHOULD_SHOW_INVERT_BUTTON_DEFAULT),
+        shouldShowInvertButton: createShouldShowInvertColorButton(
+          !SHOULD_SHOW_INVERT_COLOR_BUTTON_DEFAULT,
+        ),
       }),
     ).toEqual({
       ...userSettingsDefault,
-      shouldShowInvertButton: createShouldShowInvertButton(!SHOULD_SHOW_INVERT_BUTTON_DEFAULT),
+      shouldShowInvertButton: createShouldShowInvertColorButton(
+        !SHOULD_SHOW_INVERT_COLOR_BUTTON_DEFAULT,
+      ),
     });
 
     expect(
@@ -355,7 +372,7 @@ describe("createUserSettings", () => {
 });
 
 test("setBookFormat", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     bookFormat: createBookFormat(BookFormatEnum.horizontal),
@@ -371,7 +388,7 @@ test("setBookFormat", () => {
 });
 
 test("setContentFit", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     contentFit: createContentFit(ContentFitEnum.fill),
@@ -387,7 +404,7 @@ test("setContentFit", () => {
 });
 
 test("setDisplayMode", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     displayMode: createDisplayMode(DisplayModeEnum.book),
@@ -403,7 +420,7 @@ test("setDisplayMode", () => {
 });
 
 test("setHistoryList", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     historyList: createHistoryList([createHistory("filename", 0)]),
@@ -419,7 +436,7 @@ test("setHistoryList", () => {
 });
 
 test("setIsSafeAreaEnabled", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     isSafeAreaEnabled: createIsSafeAreaEnabled(!IS_SAFE_AREA_ENABLED_DEFAULT),
@@ -435,7 +452,7 @@ test("setIsSafeAreaEnabled", () => {
 });
 
 test("setIsSmoothScrollEnabled", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     isSmoothScrollEnabled: createIsSmoothScrollEnabled(!IS_SMOOTH_SCROLL_ENABLED_DEFAULT),
@@ -451,7 +468,7 @@ test("setIsSmoothScrollEnabled", () => {
 });
 
 test("setLongPressRecognitionTime", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     longPressRecognitionTime: createLongPressRecognitionTime(LONG_PRESS_RECOGNITION_TIME_MIN + 1),
@@ -467,7 +484,7 @@ test("setLongPressRecognitionTime", () => {
 });
 
 test("setMenuOpacity", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     menuOpacity: createMenuOpacity(MENU_OPACITY_MIN + 1),
@@ -483,7 +500,7 @@ test("setMenuOpacity", () => {
 });
 
 test("setSafeAreaLength", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     safeAreaLength: createSafeAreaLength(SAFE_AREA_LENGTH_MIN + 1),
@@ -499,7 +516,7 @@ test("setSafeAreaLength", () => {
 });
 
 test("setScrollSpeed", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     scrollSpeed: createScrollSpeed(SCROLL_SPEED_MIN + 1),
@@ -515,7 +532,7 @@ test("setScrollSpeed", () => {
 });
 
 test("setScrollStepCount", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     scrollStepCount: createScrollStepCount(ScrollStepCountEnum.six),
@@ -531,7 +548,7 @@ test("setScrollStepCount", () => {
 });
 
 test("setSharpeningFilterStrength", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     sharpeningFilterStrength: createSharpeningFilterStrength(SHARPENING_FILTER_STRENGTH_MIN + 1),
@@ -547,7 +564,7 @@ test("setSharpeningFilterStrength", () => {
 });
 
 test("setShouldAdvance", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     shouldAdvance: createShouldAdvance(!SHOULD_ADVANCE_DEFAULT),
@@ -563,7 +580,7 @@ test("setShouldAdvance", () => {
 });
 
 test("setShouldPreload", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     shouldPreload: createShouldPreload(!SHOULD_PRELOAD_DEFAULT),
@@ -579,7 +596,7 @@ test("setShouldPreload", () => {
 });
 
 test("setShouldShowBookmarkButton", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     shouldShowBookmarkButton: createShouldShowBookmarkButton(!SHOULD_SHOW_BOOKMARK_BUTTON_DEFAULT),
@@ -594,8 +611,24 @@ test("setShouldShowBookmarkButton", () => {
   expect(repository.value).toEqual(expected);
 });
 
+test("setShouldShowClock", () => {
+  const repository = new InMemoryRepository();
+  const expected: UserSettings = {
+    ...userSettingsDefault,
+    shouldShowClock: createShouldShowClock(!SHOULD_SHOW_CLOCK_DEFAULT),
+  };
+  expect(
+    setShouldShowClock(
+      createUserSettings(userSettingsDefault),
+      createShouldShowClock(!SHOULD_SHOW_CLOCK_DEFAULT),
+      repository,
+    ),
+  ).toEqual(expected);
+  expect(repository.value).toEqual(expected);
+});
+
 test("setShouldShowFullscreenButton", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     shouldShowFullscreenButton: createShouldShowFullscreenButton(
@@ -612,16 +645,18 @@ test("setShouldShowFullscreenButton", () => {
   expect(repository.value).toEqual(expected);
 });
 
-test("setShouldShowInvertButton", () => {
-  const repository = new InMemoryUserSettingsRepository();
+test("setShouldShowInvertColorButton", () => {
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
-    shouldShowInvertButton: createShouldShowInvertButton(!SHOULD_SHOW_INVERT_BUTTON_DEFAULT),
+    shouldShowInvertColorButton: createShouldShowInvertColorButton(
+      !SHOULD_SHOW_INVERT_COLOR_BUTTON_DEFAULT,
+    ),
   };
   expect(
-    setShouldShowInvertButton(
+    setShouldShowInvertColorButton(
       createUserSettings(userSettingsDefault),
-      createShouldShowInvertButton(!SHOULD_SHOW_INVERT_BUTTON_DEFAULT),
+      createShouldShowInvertColorButton(!SHOULD_SHOW_INVERT_COLOR_BUTTON_DEFAULT),
       repository,
     ),
   ).toEqual(expected);
@@ -629,7 +664,7 @@ test("setShouldShowInvertButton", () => {
 });
 
 test("setShouldShowInvertLightnessButton", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     shouldShowInvertLightnessButton: createShouldShowInvertLightnessButton(
@@ -647,7 +682,7 @@ test("setShouldShowInvertLightnessButton", () => {
 });
 
 test("setShouldShowProgressBar", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     shouldShowProgressBar: createShouldShowProgressBar(!SHOULD_SHOW_PROGRESS_BAR_DEFAULT),
@@ -663,7 +698,7 @@ test("setShouldShowProgressBar", () => {
 });
 
 test("setShouldShowSharpeningFilterButton", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     shouldShowSharpeningFilterButton: createShouldShowSharpeningFilterButton(
@@ -681,7 +716,7 @@ test("setShouldShowSharpeningFilterButton", () => {
 });
 
 test("setTapAreaSize", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     tapAreaSize: createTapAreaSize(SizeEnum.none, SizeEnum.none),
@@ -697,7 +732,7 @@ test("setTapAreaSize", () => {
 });
 
 test("setZoomStep", () => {
-  const repository = new InMemoryUserSettingsRepository();
+  const repository = new InMemoryRepository();
   const expected: UserSettings = {
     ...userSettingsDefault,
     zoomStep: createZoomStep(ZOOM_STEP_MIN + 1),

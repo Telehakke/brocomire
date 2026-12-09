@@ -1,4 +1,4 @@
-import { isNumber } from "../../utils/isNumber";
+import { isNumber } from "../../../../shared/isNumber";
 
 declare const ScrollSpeedBrand: unique symbol;
 

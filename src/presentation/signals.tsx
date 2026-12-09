@@ -1,18 +1,9 @@
-import { createSignal } from "solid-js";
-import { createStore } from "solid-js/store";
+import { createRoot, createSignal, createStore } from "solid-js";
 import { createBookmarkIndex } from "../application/appState/bookmarkIndex";
-import { createChevronMark } from "../application/appState/chevronMark";
-import { createImageSize } from "../application/appState/imageSize";
-import { createInfoVisibility } from "../application/appState/infoVisibility";
+import { componentVisibilityDefault } from "../application/appState/componentVisibility";
+import { filterDefault } from "../application/appState/filter";
 import { createIsImageWiderThanViewer } from "../application/appState/isImageWiderThanViewer";
 import { createIsLandscape } from "../application/appState/isLandscape";
-import { createIsLoading } from "../application/appState/isLoading";
-import { createIsOpenSideMenu } from "../application/appState/isOpenSideMenu";
-import { createIsUserScrolled } from "../application/appState/isUserScrolled";
-import { createOnInvertFilter } from "../application/appState/onInvertFilter";
-import { createOnInvertLightness } from "../application/appState/onInvertLightness";
-import { createOnSharpeningFilter } from "../application/appState/onSharpeningFilter";
-import { createOnViewer } from "../application/appState/onViewer";
 import type { Cache } from "../domain/models/file/cache";
 import type { FileManager } from "../domain/models/file/fileManager";
 import { createFileNavigator } from "../domain/models/file/fileNavigator";
@@ -25,27 +16,67 @@ import { BlobCache } from "../infrastructure/file/blobCache";
 import { NullFileManager } from "../infrastructure/file/nullFileManager";
 import { ImageViewerManager } from "../infrastructure/viewer/imageViewerManager";
 
-export const bookmarkIndexSignal = createSignal(createBookmarkIndex());
-export const cacheSignal = createSignal<Cache>(new BlobCache());
-export const chevronMarkSignal = createSignal(createChevronMark("none"));
-export const fileManagerSignal = createSignal<FileManager>(new NullFileManager());
-export const fileNavigatorSignal = createSignal(createFileNavigator(0, 0));
-export const imageSizeSignal = createSignal(createImageSize(0, 0));
-export const infoVisibilitySignal = createSignal(createInfoVisibility("visible"));
-export const isImageWiderThanViewerSignal = createSignal(createIsImageWiderThanViewer(undefined));
-export const isLandscapeSignal = createSignal(createIsLandscape(false));
-export const isLoadingSignal = createSignal(createIsLoading(false));
-export const isOpenSideMenuSignal = createSignal(createIsOpenSideMenu(false));
-export const isUserScrolledSignal = createSignal(createIsUserScrolled(false));
-export const notificationSignal = createSignal(initNotification());
-export const onInvertFilterSignal = createSignal(createOnInvertFilter(false));
-export const onInvertLightnessSignal = createSignal(createOnInvertLightness(false));
-export const onSharpeningFilterSignal = createSignal(createOnSharpeningFilter(false));
-export const onViewerSignal = createSignal(createOnViewer(false));
-export const scrollPercentage2DSignal = createSignal(new ScrollPercentage2D());
-export const viewerManagerSignal = createSignal<ViewerManager>(new ImageViewerManager());
-export const zoomPercentageSignal = createSignal(createZoomPercentage(ZOOM_PERCENTAGE_MIN));
+export const bookmarkIndexState = createRoot(() => {
+  const [value, setValue] = createSignal(createBookmarkIndex());
+  return { value, setValue };
+});
 
-/* -------------------------------------------------------------------------- */
+export const cacheState = createRoot(() => {
+  const [value, setValue] = createSignal<Cache>(new BlobCache());
+  return { value, setValue };
+});
 
-export const userSettingsStore = createStore(createUserSettings());
+export const componentVisibilityStore = createRoot(() => {
+  const [value, setValue] = createStore(componentVisibilityDefault);
+  return { value, setValue };
+});
+
+export const fileManagerState = createRoot(() => {
+  const [value, setValue] = createSignal<FileManager>(new NullFileManager());
+  return { value, setValue };
+});
+
+export const fileNavigatorState = createRoot(() => {
+  const [value, setValue] = createSignal(createFileNavigator(0, 0));
+  return { value, setValue };
+});
+
+export const filterStore = createRoot(() => {
+  const [value, setValue] = createStore(filterDefault);
+  return { value, setValue };
+});
+
+export const isImageWiderThanViewerState = createRoot(() => {
+  const [value, setValue] = createSignal(createIsImageWiderThanViewer(undefined));
+  return { value, setValue };
+});
+
+export const isLandscapeState = createRoot(() => {
+  const [value, setValue] = createSignal(createIsLandscape(false));
+  return { value, setValue };
+});
+
+export const notificationState = createRoot(() => {
+  const [value, setValue] = createSignal(initNotification());
+  return { value, setValue };
+});
+
+export const scrollPercentage2DState = createRoot(() => {
+  const [value, setValue] = createSignal(new ScrollPercentage2D());
+  return { value, setValue };
+});
+
+export const viewerManagerState = createRoot(() => {
+  const [value, setValue] = createSignal<ViewerManager>(new ImageViewerManager());
+  return { value, setValue };
+});
+
+export const zoomPercentageState = createRoot(() => {
+  const [value, setValue] = createSignal(createZoomPercentage(ZOOM_PERCENTAGE_MIN));
+  return { value, setValue };
+});
+
+export const userSettingsStore = createRoot(() => {
+  const [value, setValue] = createStore(createUserSettings());
+  return { value, setValue };
+});

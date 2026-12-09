@@ -1,4 +1,4 @@
-import { isNotNull } from "../utils/isNotNull";
+import { isNotNull } from "../../../shared/isNotNull";
 import { createHistoryList, type HistoryList } from "./history/historyList";
 import type { UserSettingsRepository } from "./userSettingsRepository";
 import { createBookFormat, type BookFormat } from "./valueObjects/bookFormat";
@@ -27,14 +27,15 @@ import {
   createShouldShowBookmarkButton,
   type ShouldShowBookmarkButton,
 } from "./valueObjects/shouldShowBookmarkButton";
+import { createShouldShowClock, type ShouldShowClock } from "./valueObjects/shouldShowClock";
 import {
   createShouldShowFullscreenButton,
   type ShouldShowFullscreenButton,
 } from "./valueObjects/shouldShowFullscreenButton";
 import {
-  createShouldShowInvertButton,
-  type ShouldShowInvertButton,
-} from "./valueObjects/shouldShowInvertButton";
+  createShouldShowInvertColorButton,
+  type ShouldShowInvertColorButton,
+} from "./valueObjects/shouldShowInvertColorButton";
 import {
   createShouldShowInvertLightnessButton,
   type ShouldShowInvertLightnessButton,
@@ -66,8 +67,9 @@ export type UserSettings = Readonly<{
   shouldAdvance: ShouldAdvance;
   shouldPreload: ShouldPreload;
   shouldShowBookmarkButton: ShouldShowBookmarkButton;
+  shouldShowClock: ShouldShowClock;
   shouldShowFullscreenButton: ShouldShowFullscreenButton;
-  shouldShowInvertButton: ShouldShowInvertButton;
+  shouldShowInvertColorButton: ShouldShowInvertColorButton;
   shouldShowInvertLightnessButton: ShouldShowInvertLightnessButton;
   shouldShowProgressBar: ShouldShowProgressBar;
   shouldShowSharpeningFilterButton: ShouldShowSharpeningFilterButton;
@@ -75,7 +77,6 @@ export type UserSettings = Readonly<{
   zoomStep: ZoomStep;
 }>;
 
-export type UserSettingsGetter = () => UserSettings;
 export type UserSettingsSetter = (value: UserSettings) => void;
 
 /* -------------------------------------------------------------------------- */
@@ -98,8 +99,9 @@ export const createUserSettings = (value?: unknown): UserSettings => {
       shouldAdvance: createShouldAdvance(),
       shouldPreload: createShouldPreload(),
       shouldShowBookmarkButton: createShouldShowBookmarkButton(),
+      shouldShowClock: createShouldShowClock(),
       shouldShowFullscreenButton: createShouldShowFullscreenButton(),
-      shouldShowInvertButton: createShouldShowInvertButton(),
+      shouldShowInvertColorButton: createShouldShowInvertColorButton(),
       shouldShowInvertLightnessButton: createShouldShowInvertLightnessButton(),
       shouldShowProgressBar: createShouldShowProgressBar(),
       shouldShowSharpeningFilterButton: createShouldShowSharpeningFilterButton(),
@@ -124,8 +126,9 @@ export const createUserSettings = (value?: unknown): UserSettings => {
     shouldAdvance: createShouldAdvance(v.shouldAdvance),
     shouldPreload: createShouldPreload(v.shouldPreload),
     shouldShowBookmarkButton: createShouldShowBookmarkButton(v.shouldShowBookmarkButton),
+    shouldShowClock: createShouldShowClock(v.shouldShowClock),
     shouldShowFullscreenButton: createShouldShowFullscreenButton(v.shouldShowFullscreenButton),
-    shouldShowInvertButton: createShouldShowInvertButton(v.shouldShowInvertButton),
+    shouldShowInvertColorButton: createShouldShowInvertColorButton(v.shouldShowInvertColorButton),
     shouldShowInvertLightnessButton: createShouldShowInvertLightnessButton(
       v.shouldShowInvertLightnessButton,
     ),
@@ -288,6 +291,16 @@ export const setShouldShowBookmarkButton = (
   return userSettings;
 };
 
+export const setShouldShowClock = (
+  input: UserSettings,
+  shouldShowClock: ShouldShowClock,
+  repository: UserSettingsRepository,
+): UserSettings => {
+  const userSetting: UserSettings = { ...input, shouldShowClock: shouldShowClock };
+  repository.save(userSetting);
+  return userSetting;
+};
+
 export const setShouldShowFullscreenButton = (
   input: UserSettings,
   shouldShowFullscreenButton: ShouldShowFullscreenButton,
@@ -298,12 +311,15 @@ export const setShouldShowFullscreenButton = (
   return userSetting;
 };
 
-export const setShouldShowInvertButton = (
+export const setShouldShowInvertColorButton = (
   input: UserSettings,
-  shouldShowInvertButton: ShouldShowInvertButton,
+  shouldShowInvertButton: ShouldShowInvertColorButton,
   repository: UserSettingsRepository,
 ): UserSettings => {
-  const userSettings: UserSettings = { ...input, shouldShowInvertButton };
+  const userSettings: UserSettings = {
+    ...input,
+    shouldShowInvertColorButton: shouldShowInvertButton,
+  };
   repository.save(userSettings);
   return userSettings;
 };

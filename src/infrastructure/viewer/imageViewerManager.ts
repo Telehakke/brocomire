@@ -5,10 +5,12 @@ import type {
 } from "../../domain/models/viewer/viewerManager";
 
 export class ImageViewerManager implements ViewerManager {
+  isUserScrolled: boolean;
   private body: (() => ViewerBodyProperties) | undefined;
   private canvas: (() => ViewerCanvasProperties) | undefined;
 
   constructor(body?: () => ViewerBodyProperties, canvas?: () => ViewerCanvasProperties) {
+    this.isUserScrolled = false;
     this.body = body;
     this.canvas = canvas;
   }

@@ -1,41 +1,38 @@
-import type {
-  FileNavigatorGetter,
-  FileNavigatorSetter,
-} from "../../domain/models/file/fileNavigator";
+import type { FileNavigator, FileNavigatorSetter } from "../../domain/models/file/fileNavigator";
 import type { NotificationSetter } from "../../domain/models/notification/notification";
 import type { ScrollPercentage2D } from "../../domain/models/scroll/scrollPercentage2D";
-import type { UserSettingsGetter } from "../../domain/models/userSettings/userSettings";
+import type { UserSettings } from "../../domain/models/userSettings/userSettings";
 import { BookFormatEnum } from "../../domain/models/userSettings/valueObjects/bookFormat";
-import { exhaustiveCheck } from "../../domain/models/utils/exhaustiveCheck";
+import { exhaustiveCheck } from "../../shared/exhaustiveCheck";
 import { moveToNextPage } from "./moveToNextPage";
 import { moveToPreviousPage } from "./moveToPreviousPage";
 
 /** 左側のページへ移動 */
 export const moveToLeftPage = (
-  fileNavigatorGetter: FileNavigatorGetter,
+  fileNavigator: FileNavigator,
   fileNavigatorSetter: FileNavigatorSetter,
   notificationSetter: NotificationSetter,
   scrollPercentage2D: ScrollPercentage2D,
-  userSettingsGetter: UserSettingsGetter,
+  userSettings: UserSettings,
 ): void => {
-  const { bookFormat } = userSettingsGetter();
+  const { bookFormat } = userSettings;
   switch (bookFormat) {
     case BookFormatEnum.vertical:
       moveToNextPage(
-        fileNavigatorGetter,
+        fileNavigator,
         fileNavigatorSetter,
         notificationSetter,
         scrollPercentage2D,
-        userSettingsGetter,
+        userSettings,
       );
       break;
     case BookFormatEnum.horizontal:
       moveToPreviousPage(
-        fileNavigatorGetter,
+        fileNavigator,
         fileNavigatorSetter,
         notificationSetter,
         scrollPercentage2D,
-        userSettingsGetter,
+        userSettings,
       );
       break;
     default:

@@ -1,4 +1,4 @@
-import { isString } from "../../utils/isString";
+import { isString } from "../../../../shared/isString";
 
 declare const BookIdBrand: unique symbol;
 

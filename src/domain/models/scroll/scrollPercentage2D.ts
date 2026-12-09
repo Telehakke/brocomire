@@ -1,6 +1,6 @@
+import { exhaustiveCheck } from "../../../shared/exhaustiveCheck";
 import type { BookFormat, BookFormatValue } from "../userSettings/valueObjects/bookFormat";
 import type { ScrollStepCount } from "../userSettings/valueObjects/scrollStepCount";
-import { exhaustiveCheck } from "../utils/exhaustiveCheck";
 import type { ViewerManager } from "../viewer/viewerManager";
 import { HCenter } from "./origin/horizontal/hCenter";
 import { Left } from "./origin/horizontal/left";

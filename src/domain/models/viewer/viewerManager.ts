@@ -12,6 +12,8 @@ export type ViewerCanvasProperties = Readonly<{
 }>;
 
 export interface ViewerManager {
+  isUserScrolled: boolean;
+
   setBody(body: () => ViewerBodyProperties): void;
 
   setCanvas(canvas: () => ViewerCanvasProperties): void;

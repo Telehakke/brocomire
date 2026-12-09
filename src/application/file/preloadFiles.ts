@@ -6,9 +6,8 @@ import {
   getRightImageIndex,
   incrementCurrentIndex,
   type FileNavigator,
-  type FileNavigatorGetter,
 } from "../../domain/models/file/fileNavigator";
-import type { UserSettingsGetter } from "../../domain/models/userSettings/userSettings";
+import type { UserSettings } from "../../domain/models/userSettings/userSettings";
 import type { BookFormat } from "../../domain/models/userSettings/valueObjects/bookFormat";
 import type { DisplayMode } from "../../domain/models/userSettings/valueObjects/displayMode";
 
@@ -16,15 +15,15 @@ import type { DisplayMode } from "../../domain/models/userSettings/valueObjects/
 export const preloadFiles = (
   cache: Cache,
   fileManager: FileManager,
-  fileNavigatorGetter: FileNavigatorGetter,
-  userSettingsGetter: UserSettingsGetter,
+  fileNavigator: FileNavigator,
+  userSettings: UserSettings,
 ): void => {
-  if (!userSettingsGetter().shouldPreload) return;
+  if (!userSettings.shouldPreload) return;
 
-  const { bookFormat, displayMode } = userSettingsGetter();
-  preloadAfterFiles(bookFormat, cache, displayMode, fileManager, fileNavigatorGetter());
-  preloadBeforeFiles(bookFormat, cache, displayMode, fileManager, fileNavigatorGetter());
-  trimCache(bookFormat, cache, displayMode, fileNavigatorGetter());
+  const { bookFormat, displayMode } = userSettings;
+  preloadAfterFiles(bookFormat, cache, displayMode, fileManager, fileNavigator);
+  preloadBeforeFiles(bookFormat, cache, displayMode, fileManager, fileNavigator);
+  trimCache(bookFormat, cache, displayMode, fileNavigator);
 };
 
 /* -------------------------------------------------------------------------- */

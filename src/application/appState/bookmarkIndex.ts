@@ -1,6 +1,6 @@
 declare const BookmarkIndexBrand: unique symbol;
 
-type BookmarkIndex = (number & { [BookmarkIndexBrand]: unknown }) | undefined;
+export type BookmarkIndex = (number & { [BookmarkIndexBrand]: unknown }) | undefined;
 
 export type BookmarkIndexSetter = (value: BookmarkIndex) => void;
 

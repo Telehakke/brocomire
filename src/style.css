@@ -19,27 +19,45 @@
       opacity: 0;
     }
   }
+}
 
-  --animate-fade-in-left: fadeInLeft 150ms ease-in-out;
-  --animate-fade-out-left: fadeOutLeft 150ms ease-in-out;
-  @keyframes fadeInLeft {
-    from {
-      opacity: 0;
-      transform: translateX(-100%);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-  @keyframes fadeOutLeft {
-    from {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    to {
-      opacity: 0;
-      transform: translateX(-100%);
-    }
-  }
+@plugin "daisyui" {
+  themes:
+    dark --default,
+    dark --prefersdark;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  default: true;
+  prefersdark: true;
+  color-scheme: "dark";
+  --color-base-100: var(--color-neutral-900);
+  --color-base-200: var(--color-black);
+  --color-base-300: var(--color-neutral-700);
+  --color-base-content: var(--color-neutral-100);
+  --color-primary: var(--color-green-500);
+  --color-primary-content: var(--color-neutral-900);
+  --color-secondary: var(--color-neutral-300);
+  --color-secondary-content: var(--color-neutral-900);
+  --color-accent: var(--color-neutral-700);
+  --color-accent-content: var(--color-neutral-100);
+  --color-neutral: var(--color-neutral-900);
+  --color-neutral-content: var(--color-neutral-100);
+  --color-info: var(--color-blue-500);
+  --color-info-content: var(--color-neutral-900);
+  --color-success: var(--color-green-500);
+  --color-success-content: var(--color-neutral-900);
+  --color-warning: var(--color-amber-500);
+  --color-warning-content: var(--color-neutral-900);
+  --color-error: var(--color-red-500);
+  --color-error-content: var(--color-neutral-900);
+  --radius-selector: calc(infinity * 1px);
+  --radius-field: calc(infinity * 1px);
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
 }

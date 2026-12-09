@@ -14,7 +14,6 @@ declare const FileNavigatorBrand: unique symbol;
 
 export type FileNavigator = FileNavigatorType & { [FileNavigatorBrand]: unknown };
 
-export type FileNavigatorGetter = () => FileNavigator;
 export type FileNavigatorSetter = (value: FileNavigator) => void;
 
 /* -------------------------------------------------------------------------- */
