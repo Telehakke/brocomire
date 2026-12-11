@@ -9,6 +9,7 @@ import {
   componentVisibilityStore,
   fileManagerState,
   fileNavigatorState,
+  isLandscapeState,
   notificationState,
   scrollPercentage2DState,
   userSettingsStore,
@@ -27,9 +28,9 @@ export const PageNavigation = (): JSX.Element => {
   );
 
   return (
-    <div class="flex w-full flex-col-reverse">
+    <div class="flex flex-col-reverse items-center">
       <Backdrop />
-      <div class="mx-auto w-8/10">
+      <div class="z-0 mx-auto w-8/10">
         <PageSlider setBlob={setBlob} index={index} setIndex={setIndex} />
       </div>
       <Thumbnail blob={blob} index={index} />
@@ -42,7 +43,7 @@ export const PageNavigation = (): JSX.Element => {
 const Backdrop = (): JSX.Element => {
   return (
     <div
-      class="bg-base-200/50 fixed inset-0 -z-1"
+      class="bg-base-200/50 fixed inset-0"
       onClick={() => componentVisibilityStore.setValue((v) => ({ ...v, menu: "fade-out" }))}
     />
   );
@@ -89,10 +90,13 @@ const Thumbnail = (props: {
   return (
     <Show when={props.blob() != null}>
       <button
-        class="btn m-auto size-auto max-h-[50vh] max-w-[50vw] rounded-none object-contain p-0"
+        class="btn btn-primary btn-ghost z-1 size-auto rounded-none p-0"
         onClick={() => runHandleThumbnailClick(props.index)}
       >
-        <img ref={imageRef} />
+        <img
+          class={isLandscapeState.value() ? "h-[60dvh] w-auto" : "h-auto w-[60dvw]"}
+          ref={imageRef}
+        />
       </button>
     </Show>
   );

@@ -7,7 +7,7 @@ export const LargeOutlineButton = (props: {
 }): JSX.Element => {
   return (
     <button
-      class="btn btn-outline btn-xl btn-secondary flex flex-col gap-0 rounded-xl text-xs font-normal"
+      class="btn btn-outline btn-xl btn-secondary flex flex-col gap-0 rounded-xl text-xs font-normal select-none"
       onClick={() => props.onClick()}
     >
       {props.children}
@@ -22,7 +22,7 @@ export const LargeCircleButton = (props: {
   children: JSX.Element;
 }): JSX.Element => {
   return (
-    <div class="flex w-16 flex-col items-center gap-2">
+    <div class="flex w-16 flex-col items-center gap-2 select-none">
       <button class="btn btn-circle btn-accent btn-xl" onClick={() => props.onClick()}>
         {props.children}
       </button>
@@ -37,7 +37,7 @@ export const LargeCircleAccentButton = (props: {
   children: JSX.Element;
 }): JSX.Element => {
   return (
-    <div class="flex w-16 flex-col items-center gap-2">
+    <div class="flex w-16 flex-col items-center gap-2 select-none">
       <button class="btn btn-circle btn-primary btn-xl" onClick={() => props.onClick()}>
         {props.children}
       </button>

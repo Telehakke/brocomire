@@ -14,6 +14,7 @@ import { ClockView } from "../infos/ClockView";
 import { ProgressBar } from "../infos/ProgressBar";
 import { componentVisibilityStore, userSettingsStore } from "../signals";
 import {
+  safeAreaPaddingBottom,
   safeAreaPaddingLeft,
   safeAreaPaddingRight,
   safeAreaPaddingTop,
@@ -21,7 +22,7 @@ import {
 
 export const Menu = (): JSX.Element => {
   return (
-    <>
+    <div class="select-none">
       <Show when={userSettingsStore.value.shouldShowClock}>
         <ClockViewContainer style={{ opacity: `${userSettingsStore.value.menuOpacity}%` }} />
       </Show>
@@ -39,7 +40,7 @@ export const Menu = (): JSX.Element => {
           <CommandContainer />
         </div>
       </Show>
-    </>
+    </div>
   );
 };
 
@@ -66,7 +67,7 @@ const ProgressBarContainer = (props: { style?: JSX.CSSProperties }): JSX.Element
   return (
     <div
       class="fixed bottom-1 left-1/2 grid w-full -translate-x-1/2 place-items-center"
-      style={props.style}
+      style={{ ...props.style, ...safeAreaPaddingBottom }}
     >
       <ProgressBar />
     </div>
