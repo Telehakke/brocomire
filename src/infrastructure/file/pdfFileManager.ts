@@ -20,6 +20,7 @@ export class PDFFileManager implements FileManager {
       data,
       cMapUrl: `${import.meta.env.BASE_URL}cmaps/`,
       cMapPacked: true,
+      wasmUrl: `${import.meta.env.BASE_URL}wasm/`,
     }).promise;
     return new PDFFileManager(pdfDocument, await calculateHash(file.name));
   }
