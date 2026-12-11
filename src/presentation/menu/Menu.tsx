@@ -67,7 +67,7 @@ const ProgressBarContainer = (props: { style?: JSX.CSSProperties }): JSX.Element
   return (
     <div
       class="fixed bottom-1 left-1/2 grid w-full -translate-x-1/2 place-items-center"
-      style={{ ...props.style, ...safeAreaPaddingBottom }}
+      style={props.style}
     >
       <ProgressBar />
     </div>
@@ -80,7 +80,10 @@ const CommandContainer = (): JSX.Element => {
   });
 
   return (
-    <div class="fixed bottom-12 w-full" style={{ ...safeAreaPaddingTop, ...safeAreaPaddingLeft }}>
+    <div
+      class="fixed bottom-12 w-full"
+      style={{ ...safeAreaPaddingBottom, ...safeAreaPaddingLeft, ...safeAreaPaddingRight }}
+    >
       <Show
         when={componentVisibilityStore.value.onPageNavigation}
         fallback={

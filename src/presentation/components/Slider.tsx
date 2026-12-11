@@ -38,8 +38,8 @@ const Bar = (props: {
   );
 
   return (
-    <div class="bg-base-300 absolute inset-0 my-auto h-2 overflow-hidden rounded-full">
-      <div class="bg-primary absolute h-2 rounded-full" style={style()} />
+    <div class="bg-base-300 absolute inset-0 mx-3 my-auto h-2 overflow-hidden rounded-full">
+      <div class="bg-primary absolute h-2" style={style()} />
     </div>
   );
 };
