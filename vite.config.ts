@@ -106,7 +106,7 @@ export default defineConfig({
       registerType: "autoUpdate",
       devOptions: { enabled: true },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,mjs,bcmap}"],
+        globPatterns: ["**/*.{js,css,html,svg,mjs,bcmap,wasm}"],
       },
 
       manifest: {
