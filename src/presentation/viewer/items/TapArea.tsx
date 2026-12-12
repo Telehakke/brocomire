@@ -14,7 +14,6 @@ export const TapArea = (props: {
 }): JSX.Element => {
   let divRef: HTMLDivElement | undefined;
   let timerId: number | undefined;
-  let canTouch = false;
   const clickGestureManager = new BasicClickGestureManager();
   const smoothScroll = new SmoothScroll();
   const touchMoveManager = new TouchMoveManager();
@@ -70,7 +69,6 @@ export const TapArea = (props: {
   );
 
   const handleTouchStart = (ev: TouchEvent): void => {
-    canTouch = true;
     const { clientX, clientY } = ev.targetTouches[0];
     touchMoveManager.init(clientX, clientY);
     clickGestureManager.reset();
@@ -81,16 +79,13 @@ export const TapArea = (props: {
     smoothScroll.init();
   };
 
-  const handleTouchEnd = (): void => {
+  const handleTouchEnd = (ev: TouchEvent): void => {
+    ev.preventDefault();
     clickGestureManager.onClick(props.onClick);
     clickGestureManager.cancelLongPress();
   };
 
   const handleClick = (): void => {
-    if (canTouch) {
-      canTouch = false;
-      return;
-    }
     clickGestureManager.onClick(props.onClick);
   };
 

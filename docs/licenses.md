@@ -2,7 +2,7 @@
 
 The app bundles dependencies which contain the following licenses:
 
-## @lucide/solid - 1.87.0 (ISC)
+## @lucide/solid - 1.88.0 (ISC)
 
 ISC License
 
