@@ -13,6 +13,7 @@ export const TapArea = (props: {
   onScroll: (deltaX: number, deltaY: number) => void;
 }): JSX.Element => {
   let divRef: HTMLDivElement | undefined;
+  let canTouch = false;
   let timerId: number | undefined;
   const clickGestureManager = new BasicClickGestureManager();
   const smoothScroll = new SmoothScroll();
@@ -69,6 +70,7 @@ export const TapArea = (props: {
   );
 
   const handleTouchStart = (ev: TouchEvent): void => {
+    canTouch = true;
     const { clientX, clientY } = ev.targetTouches[0];
     touchMoveManager.init(clientX, clientY);
     clickGestureManager.reset();
@@ -80,12 +82,16 @@ export const TapArea = (props: {
   };
 
   const handleTouchEnd = (ev: TouchEvent): void => {
-    ev.preventDefault();
+    ev.preventDefault(); // Apple Pencilでダブルタップしたときの反応を良くする
     clickGestureManager.onClick(props.onClick);
     clickGestureManager.cancelLongPress();
   };
 
   const handleClick = (): void => {
+    if (canTouch) {
+      canTouch = false;
+      return;
+    }
     clickGestureManager.onClick(props.onClick);
   };
 

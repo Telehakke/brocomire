@@ -15,6 +15,7 @@ export const ViewerBody = (props: {
   children: JSX.Element;
 }): JSX.Element => {
   let bodyRef: HTMLDivElement | undefined;
+  let canTouch = false;
   const clickGestureManager = new ClickGestureManager();
   const pullManager = new PullManager();
   const touchMoveManager = new TouchMoveManager();
@@ -38,6 +39,7 @@ export const ViewerBody = (props: {
   );
 
   const handleTouchStart = (ev: TouchEvent): void => {
+    canTouch = true;
     const { clientX, clientY } = ev.targetTouches[0];
     touchMoveManager.init(clientX, clientY);
     clickGestureManager.reset();
@@ -64,7 +66,7 @@ export const ViewerBody = (props: {
   };
 
   const handleTouchEnd = (ev: TouchEvent): void => {
-    ev.preventDefault();
+    ev.preventDefault(); // Apple Pencilでダブルタップしたときの反応を良くする
     clickGestureManager.onClick(props.onClick, props.onDoubleClick);
     clickGestureManager.cancelLongPress();
     pullManager.onLeftSidePull(props.onLeftSidePull);
@@ -73,6 +75,10 @@ export const ViewerBody = (props: {
   };
 
   const handleClick = (): void => {
+    if (canTouch) {
+      canTouch = false;
+      return;
+    }
     clickGestureManager.onClick(props.onClick, props.onDoubleClick);
   };
 
